@@ -35,7 +35,7 @@ From the background notes, in the order they matter here:
 
 Each phase is one small PR, so it can be measured and reverted on its own.
 
-**Status:** Phases 0–1 done (PR #51). Phase 2 done (PR #52). Phase 3 done (PR #53). Phase 4 done (PR #54). Phase 5 done (PR #55): `verify` and the `screenshot-mobile` move shipped; `new-snippet` dropped after a baseline showed no gap (below). Phase 6 done (PR #56): `ecosystem-check` agent and the worktree rule. #41 built on the new setup (PR #57); section 5 first scoring done 2026-12-15. Local review (`gt review`) tested and dropped for now (section 5). Section 4a done 2026-12-28 (`active_projects.md` 22.7 → 5.3 KB). Section 4 item 5 (user-level main-branch hook) done 2026-12-28. Items 2 and 4 done the same day. Next: item 6 (monthly instructions review).
+**Status:** Phases 0–1 done (PR #51). Phase 2 done (PR #52). Phase 3 done (PR #53). Phase 4 done (PR #54). Phase 5 done (PR #55): `verify` and the `screenshot-mobile` move shipped; `new-snippet` dropped after a baseline showed no gap (below). Phase 6 done (PR #56): `ecosystem-check` agent and the worktree rule. #41 built on the new setup (PR #57); section 5 first scoring done 2026-12-15. Local review (`gt review`) tested and dropped for now (section 5). Section 4a done 2026-12-28 (`active_projects.md` 22.7 → 5.3 KB). Section 4 item 5 (user-level main-branch hook) done 2026-12-28. Items 2, 4 and 6 done the same day. Section 4 is complete.
 
 ### Phase 0: baseline
 
@@ -129,6 +129,12 @@ Apply these in `~/.claude/` only after phases 1–5 show results here:
 4. **Cut skill overlap.** Disable the Cloudflare skills except in Cloudflare-deployed repos. Keep one of `grilling`, `grill-with-docs` and `superpowers:brainstorming`. Done 2026-12-28, using `skillOverrides` set to `off` in `~/.claude/settings.json` (files kept, so each is one setting from coming back). Off: `copilot-review-triage` (Copilot is no longer a reviewer) and nine Cloudflare skills no repo uses (`agents-sdk`, `cloudflare-email-service`, `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `sandbox-migrate-to-next`, `sandbox-next`, `sandbox-stable`, `turnstile-spin`). Kept: `cloudflare`, `wrangler` and `workers-best-practices`, since craigmcn.github.io runs a Worker and R2 and this repo's docs are on Cloudflare Pages; and all three of `grilling`, `grill-with-docs` and `superpowers:brainstorming`, which don't overlap (stress-testing a plan versus designing one; `grill-with-docs` is already hidden from the model). A fresh headless session listed exactly the expected skills.
 5. **Move the global branch rule into a user-level PreToolUse hook**, the same hook as Phase 3, so every repo gets it. Done 2026-12-28: `~/.claude/hooks/guard-main-branch.sh` is a copy of this repo's hook, registered in `~/.claude/settings.json` with the same force-push deny rules (settings backed up to `settings.json.bak-2026-12-28`). Pipe-tested (a commit on `main` in queen-bee and a push to `main` were blocked; a feature-branch commit passed) and shown to fire in a live session. This repo keeps its own copy, which carries the tests and protects other contributors; copy it to `~/.claude/hooks/` after changing it.
 6. **Schedule a monthly instructions review** (`/schedule`): list instruction sizes, stale lines and unused skills, and propose deletions. Don't apply anything automatically.
+   **Done 2026-12-28, locally rather than with `/schedule`.** A cloud scheduled task only sees a checkout of this repo, and most of what the review reads lives on the Mac: `~/.claude`, the other repos' CLAUDE.md files, memory, and the transcripts that show skill use.
+   - `~/bin/instructions-review` gathers sizes, `skillOverrides` and per-session skill use over 30 days.
+   - It then runs `claude -p` on Sonnet with read-only tools only: Read, Glob, Grep, and `gh pr`/`gh issue` view and list. Edit and Write are disallowed, so it can only propose.
+   - It writes `~/.claude/reviews/instructions-review-<date>.md` and posts a notification.
+   - launchd (`~/Library/LaunchAgents/com.craigmcnaughton.instructions-review.plist`) runs it on the 1st of each month at 09:00. Run it by hand with `instructions-review`.
+   - The first run took about a minute and found a wrong demo port in CLAUDE.md, a stale memory and four unused skills still listed.
 
 ## 4a. Plan: trimming `active_projects.md`
 
