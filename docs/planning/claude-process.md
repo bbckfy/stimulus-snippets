@@ -35,7 +35,7 @@ From the background notes, in the order they matter here:
 
 Each phase is one small PR, so it can be measured and reverted on its own.
 
-**Status:** Phases 0–1 done (PR #51). Phase 2 done (PR #52). Phase 3 done (PR #53). Phase 4 done (PR #54). Phase 5 done (PR #55): `verify` and the `screenshot-mobile` move shipped; `new-snippet` dropped after a baseline showed no gap (below). Phase 6 done (PR #56): `ecosystem-check` agent and the worktree rule. #41 built on the new setup (PR #57); section 5 first scoring done 2026-12-15. Local review (`gt review`) tested and dropped for now (section 5). Section 4a done 2026-12-28 (`active_projects.md` 22.7 → 5.3 KB). Next: the rest of section 4 (items 2, 4, 5, 6).
+**Status:** Phases 0–1 done (PR #51). Phase 2 done (PR #52). Phase 3 done (PR #53). Phase 4 done (PR #54). Phase 5 done (PR #55): `verify` and the `screenshot-mobile` move shipped; `new-snippet` dropped after a baseline showed no gap (below). Phase 6 done (PR #56): `ecosystem-check` agent and the worktree rule. #41 built on the new setup (PR #57); section 5 first scoring done 2026-12-15. Local review (`gt review`) tested and dropped for now (section 5). Section 4a done 2026-12-28 (`active_projects.md` 22.7 → 5.3 KB). Section 4 item 5 (user-level main-branch hook) done 2026-12-28. Next: items 2, 4 and 6.
 
 ### Phase 0: baseline
 
@@ -127,7 +127,7 @@ Apply these in `~/.claude/` only after phases 1–5 show results here:
 2. **Convert `~/.claude/commands/` to skills**, and retire `review-pr` in favor of `/code-review`.
 3. **Fix `checkpoint`** so it writes dated narrative to `docs/HISTORY.md` and updates only current-state facts in CLAUDE.md, matching the global hygiene rule. Done 2026-12-28 with section 4a, which moved the hygiene rule into it (still a command; item 2 converts it).
 4. **Cut skill overlap.** Disable the Cloudflare skills except in Cloudflare-deployed repos. Keep one of `grilling`, `grill-with-docs` and `superpowers:brainstorming`.
-5. **Move the global branch rule into a user-level PreToolUse hook**, the same hook as Phase 3, so every repo gets it.
+5. **Move the global branch rule into a user-level PreToolUse hook**, the same hook as Phase 3, so every repo gets it. Done 2026-12-28: `~/.claude/hooks/guard-main-branch.sh` is a copy of this repo's hook, registered in `~/.claude/settings.json` with the same force-push deny rules (settings backed up to `settings.json.bak-2026-12-28`). Pipe-tested (a commit on `main` in queen-bee and a push to `main` were blocked; a feature-branch commit passed) and shown to fire in a live session. This repo keeps its own copy, which carries the tests and protects other contributors; copy it to `~/.claude/hooks/` after changing it.
 6. **Schedule a monthly instructions review** (`/schedule`): list instruction sizes, stale lines and unused skills, and propose deletions. Don't apply anything automatically.
 
 ## 4a. Plan: trimming `active_projects.md`

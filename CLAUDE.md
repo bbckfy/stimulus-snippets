@@ -55,7 +55,7 @@ Start with `yarn new:component <name>`. [CONTRIBUTING.md](CONTRIBUTING.md) is th
 
 ## Tooling
 
-- `.claude/settings.json` hooks (scripts in `.claude/hooks/`): `git commit`/`git push` are blocked on `main`/`master` and for pushes targeting them; create a branch as its own command first. The branch checked is the one where the git command runs, following `cd <dir>` and `git -C <dir>`, so commits to other repos (the demo app) are judged by their own branch. Every file Claude edits in the repo is run through Prettier; a Prettier `SyntaxError` after an edit means the edited file doesn't parse. Force-push is denied.
+- `.claude/settings.json` hooks (scripts in `.claude/hooks/`): `git commit`/`git push` are blocked on `main`/`master` and for pushes targeting them; create a branch as its own command first. The branch checked is the one where the git command runs, following `cd <dir>` and `git -C <dir>`, so commits to other repos (the demo app) are judged by their own branch. Every file Claude edits in the repo is run through Prettier; a Prettier `SyntaxError` after an edit means the edited file doesn't parse. Force-push is denied. `guard-main-branch.sh` also runs in every repo from a copy in `~/.claude/hooks/`: copy it there after changing it here.
 - Yarn 4.14.1 via Corepack, node-modules linker. Prettier defaults (`.prettierrc` is `{}`).
 - ESLint: `@eslint/js` recommended + `eslint-config-prettier` + `@vitest/eslint-plugin` (tests only); `docs/**` ignored.
 - Vitest 4 + jsdom, scoped to `components/**/*.test.js` and `scripts/**/*.test.js` (the docs-build check, run in `node`).
