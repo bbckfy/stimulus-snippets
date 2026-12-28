@@ -51,7 +51,7 @@ Start with `yarn new:component <name>`. [CONTRIBUTING.md](CONTRIBUTING.md) is th
 
 ## Demo app
 
-[`stimulus-snippets-demo`](https://github.com/craigmcn/stimulus-snippets-demo) (`~/Web/stimulus-snippets-demo`) is a local-only Rails app showing every controller in a real browser. After a controller's PR is reviewed, add its demo there on its own branch and PR, following that repo's `CLAUDE.md` checklist. Run it with `bin/rails server -p 3140`. Demos don't block merging here.
+[`stimulus-snippets-demo`](https://github.com/craigmcn/stimulus-snippets-demo) (`~/Web/stimulus-snippets-demo`) is a local-only Rails app showing every controller in a real browser. After a controller's PR is reviewed, add its demo there on its own branch and PR, following that repo's `CLAUDE.md` checklist. Run it with `bin/rails server -p 3200`. Demos don't block merging here.
 
 ## Tooling
 
